@@ -1,0 +1,53 @@
+CARTERA EXTRACTOR - JD ELECTRICOS E INDUSTRIA SAS
+====================================================
+
+QUE HACE
+--------
+Subís uno o varios PDF de cartera (formato SIIGO "EDADES CUENTAS POR PAGAR":
+Proveedores Nacionales, Otros, Transportes Fletes) y te genera un Excel
+consolidado con:
+
+  - Hoja "Consolidado": todo junto con columna Categoria
+  - Una hoja por cada categoria detectada
+  - Columnas "Valor 30 Dias" / "Valor 45 Dias" calculadas por formula:
+      si el dia de vencimiento esta entre 27-31 o 1-3  -> 30 Dias
+      cualquier otro dia del mes                        -> 45 Dias
+
+Los archivos que NO tengan el formato de cartera (por ejemplo una Orden de
+Compra) se detectan automaticamente y se omiten del Excel, mostrando el
+motivo en pantalla.
+
+No tiene login ni base de datos. Todo se procesa en memoria y no queda
+nada guardado en disco del lado del servidor.
+
+REQUISITOS
+----------
+Tener Node.js instalado (https://nodejs.org, version 18 o superior).
+
+COMO USARLO (Windows)
+----------------------
+1. La PRIMERA VEZ: doble clic en INSTALAR.bat (instala las dependencias,
+   tarda un par de minutos, solo hay que hacerlo una vez)
+2. Despues, doble clic en INICIAR.bat cada vez que lo quieras usar
+3. Se abre el navegador en http://localhost:3900
+4. Arrastras los PDF, le das "Procesar y generar Excel"
+5. Se descarga el .xlsx a tu carpeta de Descargas
+
+COMO USARLO (manual / otro SO)
+--------------------------------
+  npm install
+  node server.js
+  Abrir http://localhost:3900 en el navegador
+
+ESTRUCTURA
+----------
+  server.js         - servidor Express, endpoint /api/procesar
+  parser.js         - extrae texto del PDF y reconoce filas de cartera
+  excelBuilder.js    - arma el Excel con ExcelJS (formulas, formato, etc)
+  public/index.html  - interfaz de subida (drag & drop)
+
+SI QUERES AGREGAR OTRA CATEGORIA
+----------------------------------
+En parser.js, la constante CATEGORIA_LABELS mapea el texto que aparece en
+el PDF ("NACIONALES", "OTROS", "TRANSPORTES FLETES") al nombre de hoja.
+Si SIIGO te saca otro tipo de cartera con otro texto, se agrega ahi.
